@@ -1,14 +1,17 @@
 package com.example.learnMongoDB.Entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import org.bson.codecs.pojo.annotations.BsonId;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 
 import java.lang.annotation.Documented;
 
 @Builder
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Order {
     @Id
     public String id;
