@@ -15,8 +15,8 @@ public class MongoTest {
    @Test
     public void testCreateOrder(){
         Order order= Order.builder()
-                .price("1000")
-                .quantity(30)
+                .price("1500")
+                .quantity(20)
                 .build();
 
         order = orderrepo.insert(order);
