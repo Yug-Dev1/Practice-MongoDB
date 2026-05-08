@@ -5,7 +5,10 @@ import com.example.learnMongoDB.Repository.OrderRepo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 @SpringBootTest
@@ -16,12 +19,15 @@ public class MongoTest {
 
    @Test
     public void testCreateOrder(){
-        Order order= Order.builder()
-                .price("1550")
-                .quantity(50)
-                .build();
+       for (int i = 10; i < 20; i++) {
+           Order order= Order.builder()
+                   .price(i*10)
+                   .quantity(i)
+                   .build();
 
-        order = orderrepo.insert(order);
+           order = orderrepo.insert(order);
+       }
+
     }
 
     @Test
@@ -33,7 +39,16 @@ public class MongoTest {
     @Test
     public void testGetAllOrders() {
         List<Order> orders = orderrepo.findAll();
+
         orders.forEach(System.out::println);
+    }
+
+    @Test
+    public void findByPagingNSorting() {
+        Pageable pageable = PageRequest.of(0, 5, Sort.by("price").descending());
+        Page<Order> page = orderrepo.findAll(pageable);
+
+        page.forEach(System.out::println);
     }
 
     @Test
@@ -47,6 +62,14 @@ public class MongoTest {
         List<Order> orders = orderrepo.findOrdersWith75PerPrice();
         orderrepo.deleteAll(orders);
     }
+
+    @Test
+    public void testDelWrongPrice() {
+        List<Order> orders = orderrepo.findIncorrectPrice();
+        orderrepo.deleteAll(orders);
+    }
+
+
 
 
 }

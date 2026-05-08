@@ -21,7 +21,7 @@ public class Order {
     public String id;
 
     public Integer quantity;
-    public String price;
+    public Integer price;
 
     @CreatedDate
     public LocalDateTime createdAt;

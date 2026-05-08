@@ -12,4 +12,7 @@ public interface OrderRepo extends MongoRepository<Order, String> {
 
     @Query("{$expr:{$gt:[{$divide:[{$toDouble:'$price'},'$quantity']},74]}}")
     List<Order> findOrdersWith75PerPrice();
+
+    @Query("{price:'10*i'}")
+    List<Order> findIncorrectPrice();
 }
