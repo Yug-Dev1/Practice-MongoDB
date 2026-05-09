@@ -22,6 +22,7 @@ public class Order {
 
     public Integer quantity;
     public Integer price;
+    public Specs specs;
 
     @CreatedDate
     public LocalDateTime createdAt;

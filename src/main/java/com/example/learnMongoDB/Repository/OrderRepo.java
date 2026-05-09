@@ -15,4 +15,6 @@ public interface OrderRepo extends MongoRepository<Order, String> {
 
     @Query("{price:'10*i'}")
     List<Order> findIncorrectPrice();
+
+    List<Order> findBySpecsChip(Integer chip);
 }
